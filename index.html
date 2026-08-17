@@ -1,346 +1,1680 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>平凡的丰饶 (Ordinary Abundance)</title>
-    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-    <style>
-        @font-face {
-            font-family: 'Fraunces';
-            src: url('assets/fonts/fraunces-latin-var.woff2') format('woff2');
-            font-display: swap;
-        }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fbf4e6">
+<title>平凡的丰饶 — Ordinary Abundance</title>
+<meta name="description" content="漫步现代公寓，穿透历史的目光，重温寻常之物初现时的震撼。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Ordinary Abundance">
+<meta property="og:description" content="漫步现代公寓，穿透历史的目光，重温寻常之物初现时的震撼。">
+<meta property="og:site_name" content="Ordinary Abundance">
+<meta property="og:url" content="https://ordinaryabundance.com/">
+<meta property="og:image" content="https://ordinaryabundance.com/assets/abundance-room-v8.jpg">
+<meta property="og:image:width" content="1672">
+<meta property="og:image:height" content="941">
+<meta property="og:image:alt" content="An editorial illustration of a modern apartment with everyday objects including a speaker, lamp, books, refrigerator, faucet, medicine cabinet, washing machine, and bicycle.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ordinaryabundance.com/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<!-- The room illustration is the largest paint on screen but loads as a CSS
+     background, which browsers discover late; preloading starts the fetch with
+     the HTML. -->
+<link rel="preload" as="image" href="assets/abundance-room-v8.jpg">
+<!-- Preload the display face so the hero title doesn't flash in the fallback
+     serif and reflow into Fraunces. crossorigin is required for font preloads
+     even same-origin. -->
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/fraunces-latin-var.woff2" crossorigin>
+<style>
+  /* Fraunces (variable, SIL OFL) for display type — the warm old-style character
+     at large optical sizes matches the illustration; body text stays in the
+     system book serif. */
+  @font-face {
+    font-family: "Fraunces";
+    font-style: normal;
+    font-weight: 300 700;
+    font-display: swap;
+    src: url("assets/fonts/fraunces-latin-var.woff2") format("woff2");
+  }
 
-        :root {
-            --bg-color: #fdfcf9;
-            --text-color: #2a2a2a;
-            --accent-color: #6b4e31;
-            --secondary-text: #666;
-        }
+  :root {
+    --paper: #f3ead7;
+    --paper-warm: #fbf4e6;
+    --ink: #191713;
+    --muted: #756b5f;
+    --line: #d4c3a7;
+    --blue: #154f65;
+    --red: #b74735;
+    --gold: #d79b2d;
+    --green: #687d50;
+    --shadow: rgba(44, 33, 22, .18);
+    --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    /* Label layer: everything that annotates (kickers, years, captions, rail, cues)
+       sets in mono against the serif body — the editorial serif/mono pairing. */
+    --mono: ui-monospace, "SF Mono", Menlo, "Cascadia Mono", Consolas, monospace;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Source Han Serif SC", "Noto Serif SC", "Songti SC", SimSun, Georgia, serif;
+    --display: "Fraunces", "Source Han Serif SC", "Noto Serif SC", "Songti SC", "Iowan Old Style", Georgia, serif;
+    --room-img: url("assets/abundance-room-v8.jpg");
+  }
 
-        body, html {
-            margin: 0;
-            padding: 0;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            font-family: "Fraunces", "Noto Serif SC", serif;
-            line-height: 1.6;
-            scroll-behavior: smooth;
-        }
+  * {
+    box-sizing: border-box;
+  }
 
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 40px 20px;
-        }
+  html {
+    scroll-behavior: smooth;
+  }
 
-        header {
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-        }
+  body {
+    margin: 0;
+    color: var(--ink);
+    font-family: var(--serif);
+    overflow-wrap: break-word;
+    background:
+      linear-gradient(90deg, rgba(25, 23, 19, .045) 1px, transparent 1px) 0 0 / 48px 48px,
+      linear-gradient(180deg, var(--paper-warm), var(--paper));
+  }
 
-        h1 {
-            font-size: 3.5rem;
-            margin-bottom: 0.5rem;
-            font-weight: 400;
-        }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: .32;
+    background-image: radial-gradient(rgba(25, 23, 19, .18) .55px, transparent .55px);
+    background-size: 13px 13px;
+  }
 
-        .subtitle {
-            font-size: 1.2rem;
-            color: var(--secondary-text);
-            max-width: 600px;
-        }
+  button {
+    font: inherit;
+  }
 
-        .scroll-indicator {
-            position: absolute;
-            bottom: 30px;
-            font-size: 0.9rem;
-            color: var(--secondary-text);
-            animation: bounce 2s infinite;
-        }
+  img {
+    display: block;
+    max-width: 100%;
+  }
 
-        @keyframes bounce {
-            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
-            40% {transform: translateY(-10px);}
-            60% {transform: translateY(-5px);}
-        }
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: 1rem;
+    z-index: 30;
+    transform: translateY(-180%);
+    padding: .5rem .7rem;
+    border: 1px solid var(--ink);
+    background: var(--paper-warm);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: .85rem;
+  }
 
-        section {
-            padding: 100px 0;
-            border-bottom: 1px solid #eee;
-        }
+  .skip-link:focus {
+    transform: translateY(0);
+  }
 
-        .room-title {
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 0.2rem;
-            color: var(--accent-color);
-            margin-bottom: 2rem;
-            display: block;
-        }
+  .site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    display: flex;
+    justify-content: flex-start;
+    gap: 1rem;
+    padding: .8rem clamp(1rem, 3vw, 2rem);
+    color: rgba(25, 23, 19, .72);
+    font-family: var(--mono);
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    mix-blend-mode: multiply;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-100%);
+    transition: opacity .25s ease, transform .25s ease;
+  }
 
-        .intro-text {
-            font-size: 1.4rem;
-            margin-bottom: 3rem;
-            color: #444;
-        }
+  /* The fixed title slides up and out of frame as you scroll past the story — moving
+     with the content — instead of hanging at the top over the rising image. */
+  body.is-title-visible .site-header {
+    opacity: 1;
+    transform: translateY(0);
+  }
 
-        .entry {
-            margin-bottom: 60px;
-        }
+  .hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    min-height: 92svh;
+    display: grid;
+    align-items: end;
+    padding: 5.5rem clamp(1rem, 4vw, 3rem) 2rem;
+  }
 
-        .entry h2 {
-            font-size: 1.8rem;
-            margin-bottom: 1rem;
-            font-weight: 500;
-        }
+  .hero-grid {
+    position: relative;
+    width: min(1500px, 100%);
+    margin: 0 auto;
+    min-height: min(680px, 76svh);
+    display: grid;
+    align-items: end;
+  }
 
-        .quote {
-            font-size: 1.1rem;
-            font-style: italic;
-            border-left: 2px solid var(--accent-color);
-            padding-left: 20px;
-            margin: 20px 0;
-            color: #555;
-        }
+  .hero-grid > div {
+    position: relative;
+    z-index: 2;
+    max-width: 44rem;
+  }
 
-        .citation {
-            font-size: 0.95rem;
-            color: var(--secondary-text);
-        }
+  .rail-year,
+  .ledger-kicker {
+    margin: 0;
+    color: var(--red);
+    font-family: var(--sans);
+    font-size: .72rem;
+    font-weight: 820;
+  }
 
-        .citation a {
-            color: var(--accent-color);
-            text-decoration: none;
-            border-bottom: 1px solid transparent;
-        }
+  .rail-year {
+    letter-spacing: .14em;
+    text-transform: uppercase;
+  }
 
-        .citation a:hover {
-            border-bottom-color: var(--accent-color);
-        }
+  .ledger-kicker {
+    letter-spacing: .05em;
+    text-transform: none;
+    font-variant-numeric: tabular-nums;
+  }
 
-        footer {
-            padding: 100px 0 50px;
-            text-align: center;
-            font-size: 0.9rem;
-            color: var(--secondary-text);
-        }
+  h1 {
+    max-width: 12ch;
+    margin: 0 0 1.15rem;
+    font-family: var(--display);
+    font-optical-sizing: auto;
+    font-size: 7.7rem;
+    font-weight: 480;
+    line-height: .88;
+    letter-spacing: 0;
+    overflow-wrap: normal;
+  }
 
-        .room-image {
-            width: 100%;
-            height: auto;
-            margin: 40px 0;
-            border-radius: 4px;
-        }
+  .dek {
+    max-width: 36rem;
+    margin: 0;
+    color: #4c443b;
+    font-size: 1.28rem;
+    line-height: 1.5;
+  }
 
-        /* 简单的视差或固定背景模拟 */
-        .hero-img {
-            width: 100%;
-            height: 60vh;
-            background-image: url('assets/abundance-room-v8.jpg');
-            background-size: cover;
-            background-position: center;
-            margin: 40px 0;
-        }
+  /* The room, washed faintly behind the hero at full bleed — anchored to the
+     hero itself (not the centered grid) so it always reaches the edges. On
+     wide screens the paper fades in from the left to keep the title clean. */
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: .12;
+    mix-blend-mode: multiply;
+    background-image:
+      linear-gradient(90deg, #fbf4e6 0%, rgba(251, 244, 230, .78) 23%, rgba(251, 244, 230, 0) 55%),
+      var(--room-img);
+    background-size: 100% 100%, cover;
+    background-position: 0 0, center right;
+    background-repeat: no-repeat;
+    filter: saturate(.9) contrast(.95);
+  }
 
-        @media (max-width: 600px) {
-            h1 { font-size: 2.5rem; }
-            .intro-text { font-size: 1.2rem; }
-        }
-    </style>
+
+  .route-note {
+    width: min(1500px, calc(100% - 2rem));
+    margin: 0 auto;
+    padding: 1rem 0 1.35rem;
+    border-top: 1px solid var(--line);
+    color: #8a5a48;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .8rem;
+    font-family: var(--mono);
+    font-size: .66rem;
+    font-weight: 700;
+    letter-spacing: .16em;
+    line-height: 1.45;
+    text-align: center;
+    text-transform: uppercase;
+    transition: opacity .6s ease;
+  }
+
+  /* The cue has done its job after the first real scroll — fade it out. */
+  body.has-scrolled .route-note {
+    opacity: 0;
+  }
+
+  .route-note::before,
+  .route-note::after {
+    content: "";
+    width: clamp(1.4rem, 5vw, 3.25rem);
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(138, 90, 72, .48));
+  }
+
+  .route-note::after {
+    background: linear-gradient(to left, transparent, rgba(138, 90, 72, .48));
+  }
+
+  .chapter {
+    display: grid;
+    grid-template-columns: minmax(0, 1.03fr) minmax(330px, .78fr);
+    gap: clamp(1.5rem, 4vw, 4rem);
+    width: min(1500px, calc(100% - 2rem));
+    margin: 0 auto;
+    padding: clamp(2rem, 5vw, 4rem) 0 clamp(4rem, 8vw, 8rem);
+  }
+
+  .room-stage {
+    position: sticky;
+    top: clamp(2.5rem, 6vh, 4.5rem);
+    align-self: start;
+  }
+
+  .room-frame {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1.58;
+    height: auto;
+    min-height: 0;
+    border: 1px solid rgba(25, 23, 19, .22);
+    background: #eadcc2;
+    box-shadow: 0 18px 60px rgba(44, 33, 22, .15);
+  }
+
+  .image-plane {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    transform-origin: 0 0;
+    will-change: transform;
+    transition: transform .62s cubic-bezier(.2, .78, .2, 1);
+  }
+
+  .image-plane-img {
+    width: 100%;
+    height: 100%;
+    background-image: var(--room-img);
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    filter: brightness(1.04) saturate(1.02) contrast(.99);
+    transition: filter .5s ease;
+  }
+
+  /* In-image highlight: while an item is active, the room recedes (dimmed,
+     desaturated, faintly blurred) and a second copy of the image — masked to a
+     soft ellipse at the item, slightly brightened — sits on top. The spotlight
+     position (--fx/--fy, in image coordinates) is eased from JS. */
+  .room-frame.is-focused .image-plane-img {
+    filter: brightness(.8) saturate(.78) contrast(.98) blur(1.6px);
+  }
+
+  .image-plane-focus {
+    position: absolute;
+    inset: 0;
+    background-image: var(--room-img);
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    filter: brightness(1.08) saturate(1.05);
+    opacity: 0;
+    transition: opacity .5s ease;
+    pointer-events: none;
+    -webkit-mask-image: radial-gradient(ellipse var(--hw, 11%) var(--hh, 19%) at var(--fx, 50%) var(--fy, 50%), rgba(0, 0, 0, 1) 0 45%, rgba(0, 0, 0, 0) 100%);
+    mask-image: radial-gradient(ellipse var(--hw, 11%) var(--hh, 19%) at var(--fx, 50%) var(--fy, 50%), rgba(0, 0, 0, 1) 0 45%, rgba(0, 0, 0, 0) 100%);
+  }
+
+  .room-frame.is-focused .image-plane-focus {
+    opacity: 1;
+  }
+
+  /* The lights going out: on the tour's final beat the camera pulls back to
+     the whole room and this wash fades in. Capped short of full black so the
+     room stays faintly visible: a dark apartment, not a title card. */
+  .frame-dark {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    background: #0c0a07;
+    /* Scrubbed from JS by scroll position — no transition, the reader's own
+       scrolling is the dimmer. */
+    opacity: var(--dark, 0);
+    pointer-events: none;
+  }
+
+  .stage-caption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: .75rem 0 0;
+    color: #5d5348;
+    font-family: var(--mono);
+    font-size: .72rem;
+    line-height: 1.4;
+  }
+
+  .active-mini {
+    color: var(--red);
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+
+  .story-column {
+    min-width: 0;
+  }
+
+  .step {
+    min-height: 78vh;
+    display: grid;
+    align-content: center;
+    padding: clamp(3rem, 7vw, 6.5rem) 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .step.is-active .item-title {
+    color: var(--blue);
+  }
+
+  /* The quote is the star; the title is a quiet heading above it. What the object
+     is lives in the caption under the image, not here. */
+  .item-title {
+    margin: 0 0 .8rem;
+    font-family: var(--display);
+    font-optical-sizing: auto;
+    font-size: 1.28rem;
+    font-weight: 520;
+    line-height: 1.04;
+    letter-spacing: 0;
+    transition: color .2s ease;
+  }
+
+  .quote {
+    position: relative;
+    margin: 0;
+    color: #211e19;
+    font-size: 1.58rem;
+    line-height: 1.32;
+    white-space: pre-line;
+  }
+
+  /* Hang the opening quote mark in the margin by exactly its own glyph width —
+     a fixed text-indent overshoots (the mark is narrower than any guessed
+     distance), which pushed every first line slightly left of the text edge. */
+  .quote::before {
+    content: open-quote;
+    position: absolute;
+    transform: translateX(-100%);
+    color: var(--red);
+  }
+
+  .quote::after {
+    content: close-quote;
+    color: var(--red);
+  }
+
+  /* Attribution: a single italic caption line; the name and year sit a shade
+     heavier and darker than the note, and carry the source link. */
+  .source {
+    margin: .65rem 0 0;
+    color: #655749;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: .88rem;
+    letter-spacing: 0;
+    line-height: 1.45;
+  }
+
+  .source-name {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: #56493c;
+  }
+
+  /* Attribution links out to the primary source; the underline is barely-there
+     until hover, so the line reads as a citation first and a link second. */
+  .source-name a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: rgba(86, 73, 60, .22);
+    text-underline-offset: 3px;
+  }
+
+  .source-name a:hover {
+    color: var(--blue);
+    text-decoration-color: currentColor;
+  }
+
+  .source-name a:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+  }
+
+  /* Scene interstitials: connective tissue between rooms. Deliberately flat,
+     domestic prose — the historical quotes do the arguing — set apart by a scene
+     label and a drop cap, with the camera resting at a wide shot of the zone. */
+  .scene-step {
+    min-height: 56vh;
+  }
+
+  .scene-kicker {
+    display: flex;
+    align-items: center;
+    gap: .9rem;
+    margin: 0 0 1.3rem;
+    color: var(--accent-ink, var(--red));
+    font-family: var(--mono);
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+  }
+
+  .scene-kicker::after {
+    content: "";
+    flex: 1;
+    max-width: 5.5rem;
+    height: 1px;
+    background: color-mix(in srgb, var(--accent-ink, var(--red)) 45%, transparent);
+  }
+
+  .scene-text {
+    max-width: 32rem;
+    margin: 0;
+    color: #3c352c;
+    font-size: 1.3rem;
+    line-height: 1.55;
+  }
+
+  .scene-text::first-letter,
+  .outro p:first-child::first-letter {
+    float: left;
+    padding: .06em .12em 0 0;
+    color: var(--accent-ink, var(--red));
+    font-family: var(--display);
+    font-size: 3.3em;
+    font-weight: 500;
+    line-height: .8;
+  }
+
+
+  /* Bottom progress indicator: one quiet tick per item. The active tick lights up
+     and a thin track fills to your position, showing how far through the apartment
+     you've scrolled. Still clickable to jump to an item. */
+  .rail {
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+    border-top: 1px solid rgba(25, 23, 19, .12);
+    background: rgba(251, 244, 230, .82);
+    backdrop-filter: blur(16px);
+    opacity: 0;
+    transform: translateY(100%);
+    pointer-events: none;
+    transition: opacity .3s ease, transform .3s ease;
+  }
+
+  /* Reveal the progress bar only while moving through the apartment — it slides up
+     on entering the story and tucks away on the hero and the closing section,
+     leaving the "scroll to move" cue unobstructed on the home view. */
+  body.is-story-header .rail {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .rail-inner {
+    position: relative;
+    width: min(1500px, calc(100% - 2rem));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    padding: .8rem 0;
+  }
+
+  .rail-inner::before,
+  .rail-inner::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    height: 1px;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .rail-inner::before {
+    right: 0;
+    background: rgba(25, 23, 19, .16);
+  }
+
+  .rail-inner::after {
+    width: var(--progress, 0%);
+    background: var(--progress-color, var(--red));
+    transition: width .25s ease, background .25s ease;
+  }
+
+  /* A gap before the first tick of each scene groups the rail into rooms, so
+     progress reads as "scene three of four," not "beat fourteen of nineteen." */
+  .rail-button.scene-start {
+    margin-left: clamp(.8rem, 2.5vw, 2rem);
+  }
+
+  .rail-button {
+    flex: 1 1 0;
+    height: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .rail-button::before {
+    content: "";
+    width: 2px;
+    height: .5rem;
+    border-radius: 1px;
+    background: rgba(25, 23, 19, .28);
+    background: color-mix(in srgb, var(--accent, #191713) 34%, transparent);
+    transition: height .2s ease, width .2s ease, background .2s ease;
+  }
+
+  .rail-button:hover::before {
+    height: .8rem;
+    background: color-mix(in srgb, var(--accent, #191713) 62%, transparent);
+  }
+
+  /* Active item: the tick blooms into a small accent dot — a playhead on the track. */
+  .rail-button.is-active::before {
+    width: .5rem;
+    height: .5rem;
+    border-radius: 50%;
+    background: var(--accent, var(--red));
+    box-shadow: 0 0 0 .2rem color-mix(in srgb, var(--accent, var(--red)) 16%, transparent);
+  }
+
+  .rail-button:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: -2px;
+  }
+
+  .ledger {
+    width: min(1240px, calc(100% - 2rem));
+    margin: 0 auto;
+    padding: clamp(2.5rem, 5vw, 4rem) 0 clamp(3rem, 6vw, 5rem);
+  }
+
+  /* A printer's divider in place of a bare rule: hairlines fading in from
+     either side to meet at a small outlined diamond — the room's marker
+     language, set in type. */
+  .outro-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.1rem;
+    margin-bottom: clamp(2.4rem, 5vw, 3.6rem);
+  }
+
+  .outro-divider::before,
+  .outro-divider::after {
+    content: "";
+    width: clamp(3rem, 9vw, 6rem);
+    height: 1px;
+  }
+
+  .outro-divider::before {
+    background: linear-gradient(to right, transparent, var(--line));
+  }
+
+  .outro-divider::after {
+    background: linear-gradient(to left, transparent, var(--line));
+  }
+
+  .outro-divider span {
+    width: .42rem;
+    height: .42rem;
+    transform: rotate(45deg);
+    border: 1px solid #8a6110;
+  }
+
+  /* The closing words speak in the interstitials' voice: the same measure,
+     size, and drop cap as the scene texts, so the ending reads as the last
+     scene rather than an appendix. */
+  .outro {
+    --accent-ink: #5d5348;
+    max-width: 32rem;
+    margin: 0 auto;
+    display: grid;
+    gap: 1.5rem;
+    color: #3c352c;
+    font-size: 1.26rem;
+    line-height: 1.58;
+  }
+
+  .outro p {
+    margin: 0;
+  }
+
+  /* Quiet colophon: mono label register, barely-there, left-aligned with the
+     closing figure above it. */
+  .site-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: .4rem;
+    width: min(1240px, calc(100% - 2rem));
+    margin: 0 auto;
+    padding: 1rem 0 2rem;
+    color: #a89c8a;
+    font-family: var(--mono);
+    font-size: .66rem;
+    font-weight: 500;
+    letter-spacing: .04em;
+  }
+
+  .mail-link {
+    display: inline-flex;
+    padding: .25rem;
+    color: inherit;
+    transition: color .15s ease;
+  }
+
+  .mail-link:hover {
+    color: var(--red);
+  }
+
+  .mail-link:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+  }
+
+
+  /* Sources appendix: collapsed by default so the dark-room ending keeps its
+     quiet, but the full citations sit in the page for readers and crawlers. */
+  .sources {
+    width: min(1240px, calc(100% - 2rem));
+    margin: 0 auto;
+    padding: .5rem 0 1.5rem;
+  }
+
+  .sources summary {
+    cursor: pointer;
+    color: #756b5f;
+    font-family: var(--mono);
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+  }
+
+  .sources summary::marker {
+    color: #a89c8a;
+  }
+
+  .sources summary:hover {
+    color: var(--ink);
+  }
+
+  .sources summary:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+  }
+
+  .sources-list {
+    max-width: 46rem;
+    margin: .9rem 0 0;
+    padding: 1.1rem 0 0;
+    border-top: 1px solid var(--line);
+    display: grid;
+    gap: .5rem;
+    list-style: none;
+    color: #655749;
+    font-size: .9rem;
+    line-height: 1.5;
+  }
+
+  .source-what {
+    font-family: var(--mono);
+    font-size: .62rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: #56493c;
+  }
+
+  .sources-list a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: rgba(101, 87, 73, .45);
+    text-underline-offset: 2px;
+  }
+
+  .sources-list a:hover {
+    color: var(--blue);
+    text-decoration-color: currentColor;
+  }
+
+  .sources-list a:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    clip-path: inset(50%);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  /* Step receives programmatic focus on navigation; suppress the -1 tabindex outline. */
+  .step:focus {
+    outline: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    .image-plane,
+    .item-title,
+    .route-note,
+    .rail {
+      transition: none;
+    }
+  }
+
+  @media (max-width: 1050px) {
+    .hero-grid,
+    .chapter {
+      grid-template-columns: 1fr;
+    }
+
+    .hero {
+      min-height: auto;
+      padding-top: 5.5rem;
+    }
+
+    /* The pinned room provides context here, so the floating title header (which
+       would otherwise overlap the room's top edge) is unnecessary. */
+    .site-header {
+      display: none;
+    }
+
+    /* Pin the interactive room to the top of the viewport while the story cards
+       scroll beneath it (mobile scrollytelling). Without this the room scrolls
+       away above the cards. The opaque backing + shadow hide cards passing behind. */
+    .room-stage {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      padding: .4rem 0 .7rem;
+      background: var(--paper-warm);
+      box-shadow: 0 .6rem .9rem -.5rem var(--shadow);
+    }
+
+    .room-frame {
+      aspect-ratio: 1.58;
+      height: auto;
+      min-height: 0;
+    }
+
+    .step {
+      min-height: 66vh;
+      padding: 1.5rem 0;
+    }
+
+    .scene-step {
+      min-height: 46vh;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .site-header {
+      display: none;
+    }
+
+    /* Fill the first viewport so the scroll cue below lands at the fold on
+       load, matching desktop; 4.75rem approximates the cue's own height. */
+    .hero {
+      min-height: calc(100svh - 4.75rem);
+      padding: 2rem 1rem 1rem;
+    }
+
+    h1 {
+      font-size: 4.15rem;
+      line-height: .92;
+    }
+
+    /* Smaller story heading on phones so it doesn't dominate the screen beneath
+       the pinned room. */
+    .item-title {
+      font-size: 1.12rem;
+    }
+
+    .quote {
+      font-size: 1.38rem;
+    }
+
+    .hero-grid {
+      gap: 1.4rem;
+    }
+
+    /* Phones: the title sits at the hero's bottom, so the wash fades top-down
+       to paper instead of left-to-right. */
+    .hero::before {
+      background-image:
+        linear-gradient(180deg, rgba(251, 244, 230, .1), rgba(251, 244, 230, 0) 30%, rgba(251, 244, 230, .85) 75%),
+        var(--room-img);
+      background-position: 0 0, 58% center;
+    }
+
+    .room-frame {
+      border-left: 0;
+      border-right: 0;
+    }
+
+    .chapter {
+      width: 100%;
+      padding-top: 1rem;
+    }
+
+    .story-column {
+      width: calc(100% - 2rem);
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Hide the caption under the image on phones — its title and author/year
+       just repeat the story text that sits directly below it. */
+    .stage-caption {
+      display: none;
+    }
+
+    /* Drop the bottom item rail on phones — it eats scarce vertical space and the
+       pinned room + scroll already serve as navigation. */
+    .rail {
+      display: none;
+    }
+
+    .scene-text {
+      font-size: 1.1rem;
+    }
+
+    .outro {
+      font-size: 1.08rem;
+    }
+  }
+</style>
 </head>
 <body>
+<a class="skip-link" href="#story">跳转到故事</a>
+<header class="site-header" aria-hidden="true">
+  <span>平凡的丰饶</span>
+</header>
 
-<div class="container">
-    <header>
-        <h1>平凡的丰饶</h1>
-        <p class="subtitle">爱德华·贝拉米曾想象，随取随用的音乐将是“人类幸福的极限”。现代公寓里充满了曾经引发生存敬畏的事物。</p>
-        <div class="scroll-indicator">向下滚动，穿过这间公寓</div>
-    </header>
+<main>
+  <section class="hero" aria-labelledby="title">
+    <div class="hero-grid">
+      <div>
+        <h1 id="title">平凡的丰饶</h1>
+        <p class="dek">爱德华·贝拉米曾想象，随时随地听到音乐将是“人类幸福的极限”。而今天一间普通的现代公寓里，处处充盈着曾引发同样敬畏与惊叹的奇迹。</p>
+      </div>
+    </div>
+  </section>
+  <p class="route-note">向下滚动，漫步穿行于公寓之中</p>
 
-    <div class="hero-img"></div>
-
-    <section id="sitting-room">
-        <span class="room-title">起居室</span>
-        <p class="intro-text">晚上八点。公寓很安静，音箱里轻声播放着音乐。那是你朋友多年前为你制作的歌单。你发了条短信问候他们，然后拿起一本书，拧亮台灯，坐进椅子开始阅读。</p>
-
-        <div class="entry">
-            <h2>随处的旋律</h2>
-            <div class="quote">“如果我们能设计出一种方案，让每个人的家中都能拥有音乐，品质完美，数量无限，适合每一种心情，且随心所欲地开始与停止，我们本该认为人类幸福的极限已经达到了。”</div>
-            <div class="citation">
-                <a href="https://www.gutenberg.org/ebooks/624">爱德华·贝拉米，1888年</a> —— 摘自其设定在2000年的乌托邦小说《回顾》。在录音技术出现之前，听音乐意味着身边必须有乐器或演奏者，心爱的歌曲可能数年都听不到一次。
-            </div>
+  <section class="chapter" id="story" aria-label="Stories of everyday objects">
+    <h2 class="visually-hidden">Stories of everyday objects</h2>
+    <div class="room-stage" aria-label="Interactive illustrated room">
+      <div class="room-frame">
+        <div class="image-plane" id="imagePlane">
+          <div class="image-plane-img" role="img" aria-label="An editorial illustration of a modern apartment with everyday objects including a speaker, lamp, books, refrigerator, faucet, medicine cabinet, washing machine, and bicycle."></div>
+          <div class="image-plane-focus" aria-hidden="true"></div>
         </div>
+        <div class="frame-dark" aria-hidden="true"></div>
+      </div>
+      <div class="stage-caption" aria-live="polite" aria-atomic="true">
+        <span class="active-mini" id="activeMini">起居室</span>
+      </div>
+    </div>
 
-        <div class="entry">
-            <h2>无火之光</h2>
-            <div class="quote">“人们几乎屏息凝神，被敬畏感所淹没，仿佛置身于超自然的力量面前。那种奇特而怪异的光芒，其威力仅次于太阳，却如月光般柔和，使法院广场亮如白昼。”</div>
-            <div class="citation">
-                <a href="https://archive.org/details/historyofwabashc01wees">印第安纳州瓦巴什市目击者，1880年</a> —— 瓦巴什成为首批完全由电灯照亮的城市之夜。蜡烛、油灯和煤气灯提供的光线相对微弱，而且都是室内的烟熏明火。
-            </div>
-        </div>
+    <div class="story-column">
+      <div id="steps">
+      <article class="step scene-step" data-id="scene-sitting" tabindex="-1" style="--accent-ink: #8a6110">
+        <p class="scene-kicker">起居室</p>
+        <p class="scene-text">晚上八点。除了音箱里柔和播放的音乐，公寓里一片寂静。那是朋友多年前为你制作的歌单。你发了条信息问候他们，然后拿起一本书，拧亮台灯，陷进椅子里开始阅读。</p>
+      </article>
+      <article class="step" data-id="music" tabindex="-1" style="--accent-ink: #8a6110">
+        <h3 class="item-title">随处的旋律</h3>
+        <blockquote class="quote">如果我们能设计出一种方案，让每个人的家中都能拥有音乐，品质完美，数量无限，适合每一种心情，且随心所欲地开始与停止，我们本该认为人类幸福的极限已经达到了。</blockquote>
+        <p class="source"><span class="source-name"><a target="_blank" rel="noopener" href="https://www.gutenberg.org/ebooks/624">爱德华·贝拉米，1888年</a></span> —— 摘自其设定在2000年的乌托邦小说《回顾》。在录音技术出现之前，听音乐意味着身边必须有乐器或演奏者，心爱的歌曲可能数年都听不到一次。</p>
+      </article>
+      <article class="step" data-id="light" tabindex="-1" style="--accent-ink: #8a6110">
+        <h3 class="item-title">无火之光</h3>
+        <blockquote class="quote">人们几乎屏息凝神，被敬畏感所淹没，仿佛置身于超自然的力量面前。那种奇特而怪异的光芒，其威力仅次于太阳，却如月光般柔和，使法院广场亮如白昼。</blockquote>
+        <p class="source"><span class="source-name"><a target="_blank" rel="noopener" href="https://archive.org/details/historyofwabashc01wees">印第安纳州瓦巴什市目击者，1880年</a></span> —— 瓦巴什成为首批完全由电灯照亮的城市之夜。蜡烛、油灯和煤气灯提供的光线相对微弱，而且都是室内的烟熏明火。</p>
+      </article>
+      <article class="step" data-id="painting" tabindex="-1" style="--accent-ink: #8a6110">
+        <h3 class="item-title">墙上的博物馆</h3>
+        <blockquote class="quote">一个没有围墙的博物馆已经向我们开放，它将无限延伸那些真实博物馆在围墙之内所提供的有限的艺术启示。</blockquote>
+        <p class="source"><span class="source-name"><a target="_blank" rel="noopener" href="https://monoskop.org/images/0/0a/Malraux_Andre_1947_1974_Museum_Without_Walls.pdf">安德烈·马尔罗，1947年</a></span> —— 《想象的博物馆》，后被翻译为《没有围墙的博物馆》。在可靠的复制技术出现之前，大多数人只能通过参观教堂、收藏馆或博物馆来见到重要的艺术品。</p>
+      </article>
+      <article class="step" data-id="photo" tabindex="-1" style="--accent-ink: #8a6110">
+        <h3 class="item-title">留住的回忆</h3>
+        <blockquote class="quote">那个人躺在那里的身影被永远固定了下来！……我宁愿拥有这样一份我深爱之人的纪念，也不愿拥有世上最伟大的艺术品。</blockquote>
+        <p class="source"><span class="source-name"><a target="_blank" rel="noopener" href="https://archive.org/details/lettersofelizabe0001brow">伊丽莎白·巴雷特·勃朗宁，1843年</a></span> —— 在给玛丽·罗素·米特福德的信中，她描述第一次见到银版照相时的感受。在过去，保存肖像需要绘画；许多家庭并没有已故亲人的准确图像。</p>
+      </article>
+      <article class="step" data-id="glasses" tabindex="-1" style="--accent-ink: #8a6110">
+        <h3 class="item-title">视力衰退后的阅读</h3>
+        <blockquote class="quote">发现制作眼镜的技术还不到二十年……这是世界上最好、最必要的艺术之一。我亲眼见过那位发现者，并与他交谈过。</blockquote>
+        <p class="source"><span class="source-name"><a target="_blank" rel="noopener" href="https://archive.org/details/bub_gb_peIL7hVQUmwC">乔达诺·达·皮萨修士，1306年</a></span> —— 佛罗伦萨新圣母大殿的一次讲道。与年龄相关的视力丧失曾非常普遍，在眼镜出现之前，这可能意味着阅读和其他精细工作的终结。</p>
+      </article>
+      <article class="step" data-id="phone" tabindex="-1" style="--accent-ink: #8a6110">
+        <h3 class="item-title">远方的消息</h3>
+        <blockquote class="quote">在现代科学的所有奇妙成就中，电报是最伟大、对人类最有益的。这是一个永恒的奇迹，无论多么熟悉都无法使其变得平庸。</blockquote>
+        <p class="source"><span class="source-name"><a target="_blank" rel="noopener" href="https://archive.org/details/storyoftelegraph01brig">布里格斯与马维里克，1858年</a></span> —— 《电报的故事》。在历史的大部分时间里，信息的传递速度仅取决于携带它的人。收到远方的回复可能需要几周甚至几个月。</p>
+      </article>
+      <article class="step" data-id="books" tabindex="-1" style="--accent-ink: #8a6110">
+        <h3 class="item-title">挣脱锁链的书籍</h3>
+        <blockquote class="quote">对世界而言，这是一件伟大的善事，几乎是神圣的恩赐。</blockquote>
+        <p class="source"><span class="source-name"><a target="_blank" rel="noopener" href="https://www.gutenberg.org/files/51034/51034-h/51034-h.htm">雅各布·温普费林，1505年</a></span> —— 德国人文主义者论新兴的印刷术。手抄书极其珍贵，以至于图书馆会用铁链将它们锁在阅览桌上。</p>
+      </article>
+      <article class="step scene-step" data-id="scene-kitchen" tabindex="-1" style="--accent-ink: #55673f">
+        <p class="scene-kicker">厨房</p>
+        <p class="scene-text">九点整。读完了一个章节，你伸了个懒腰，溜达进厨房。你不太确定自己想吃点什么，于是漫无目的地翻了翻水果盘，开合着冰箱门，最后决定泡一杯茶。水烧开的时候，你靠在柜台边，任由思绪飘荡。</p>
+      </article>
+      <article class="step" data-id="water" tabindex="-1" style="--accent-ink: #55673f">
+        <h3 class="item-title">龙头里的净水</h3>
+        <blockquote class="quote">水！水！这是响彻城市每一个角落的普遍旋律，让大众充满了喜悦和欣奋。</blockquote>
+        <p class="source"><span class="source-name"><a target="_blank" rel="noopener" href="https://archive.org/details/diaryofphiliphon02honeuoft">菲利普·霍恩，1842年</a></span> —— 记录克罗顿水到达纽约市的情景。曼哈顿的水井曾与厕所和墓地的土壤共用；十年前的霍乱流行夺走了3515名纽约人的生命。</p>
+      </article>
+      <article class="step" data-id="fruit" tabindex="-1" style="--accent-ink: #55673f">
+        <h3 class="item-title">远方的珍果</h3>
+        <blockquote class="quote">如同情人的吻，她轻咬着——这是一种近乎痛苦的快感，源自其狂热而荒诞的美味。</blockquote>
+        <p class="source"><span class="source-name"><a target="_blank" rel="noopener" href="https://www.gutenberg.org/ebooks/10343">查尔斯·兰姆，1822年</a></span> —— 论凤梨带来的狂喜。在18世纪的英国，凤梨昂贵到女主人有时会租一个回来摆放一晚，而不是真的吃掉它。</p>
+      </article>
+      <article class="step" data-id="fridge" tabindex="-1" style="--accent-ink: #55673f">
+        <h3 class="item-title">室内的严寒</h3>
+        <blockquote class="quote">第一批从美国海岸运往恒河岸边的冰块，是一件具有重大意义的事件……那些自费计划并成功完成这次冒险的人，应当与人类的其他恩人一起名垂青史。</blockquote>
+        <p class="source"><span class="source-name"><a target="_blank" rel="noopener" href="https://books.google.com/books/about/Refrigeration_Nation.html?id=_V2-AAAAQBAJ">《加尔各答信使报》，1837年</a></span> —— 论新英格兰池塘冰块运抵热带印度的情景。如果没有冷藏，乳制品和肉类等易腐食品在一天内就会变质，大多数食品无法跨季节保存或食用。</p>
+      </article>
+      <article class="step" data-id="spices" tabindex="-1" style="--accent-ink: #55673f">
+        <h3 class="item-title">罐中的伊甸园</h3>
+        <blockquote class="quote">据说这些东西来自人间天堂；因为风会吹落天堂里的树木，就像风吹落我们森林里的枯木一样。</blockquote>
+        <p class="source"><span class="source-name"><a target="_blank" rel="noopener" href="https://archive.org/details/memoirsofcrusade0000vill_j9w1">让·德·茹安维尔，约1309年</a></span> —— 论从尼罗河网获生姜、肉桂和大黄的商人们。在中世纪的价格表中，一磅生姜的价格相当于一只羊；一磅藏红花的价格相当于一匹马。</p>
+      </article>
+      <article class="step scene-step" data-id="scene-utility" tabindex="-1" style="--accent-ink: #154f65">
+        <p class="scene-kicker">盥洗室与后屋</p>
+        <p class="scene-text">十点整，这一天渐渐进入尾声。你洗了把脸，就着一杯水服下一片药丸。刷牙时，你在心里默默盘算着明天早上出发去机场前需要完成的最后几件琐事。</p>
+      </article>
+      <article class="step" data-id="vaccine" tabindex="-1" style="--accent-ink: #154f65">
+        <h3 class="item-title">化为历史的天花</h3>
+        <blockquote class="quote">你从人类痛苦的历程中抹去了最伟大的一种……未来的国家将只能通过历史得知令人厌恶的天花曾经存在，并由你根除。</blockquote>
+        <p class="source"><span class="source-name"><a target="_blank" rel="noopener" href="https://founders.archives.gov/documents/Jefferson/99-01-02-3718">托马斯·杰斐逊，1806年</a></span> —— 在给爱德华·詹纳（牛痘疫苗发明者）侄子的信中。天花曾夺走约30%感染者的生命，在詹纳生活的世纪，它每年导致约40万欧洲人死亡。</p>
+      </article>
+      <article class="step" data-id="anesthesia" tabindex="-1" style="--accent-ink: #154f65">
+        <h3 class="item-title">痛苦的中断</h3>
+        <blockquote class="quote">在他之前，手术在所有时代都是痛苦的折磨；因他，手术中的痛苦得以避免和消除；自他以后，科学掌控了痛苦。</blockquote>
+        <p class="source"><span class="source-name"><a target="_blank" rel="noopener" href="https://archive.org/details/historicalmemora00bige">W. T. G. 莫顿的墓志铭，1871年</a></span> —— 莫顿首次公开演示了乙醚麻醉。在麻醉术出现之前，手术是在患者清醒的情况下进行的，缓解疼痛的主要手段是速度、酒精和鸦片。</p>
+      </article>
+      <article class="step" data-id="plumbing" tabindex="-1" style="--accent-ink: #154f65">
+        <h3 class="item-title">旱厕的终结</h3>
+        <blockquote class="quote">我感觉自己就像世界上最富有的人。不用出门就能上厕所的感觉太棒了。</blockquote>
+        <p class="source"><span class="source-name"><a target="_blank" rel="noopener" href="https://www.iowapbs.org/iowapathways/artifact/1535/electricity-and-plumbing-change-rural-farm-life-early-20th-century">帕蒂·多克，2003年</a></span> —— 回忆20世纪初艾奥瓦州农村家庭搬进第一个室内浴室的情景。直到20世纪，大多数美国农村家庭仍没有室内浴室，每一加仑生活用水都要靠人力搬运。</p>
+      </article>
+      <article class="step" data-id="bicycle" tabindex="-1" style="--accent-ink: #154f65">
+        <h3 class="item-title">双轮上的自由</h3>
+        <blockquote class="quote">我认为它在解放女性方面比世上任何事物都做得更多。每当我看到女性骑车经过，我都会站起来欢呼。</blockquote>
+        <p class="source"><span class="source-name"><a target="_blank" rel="noopener" href="https://ignoranceisblixt.com/2020/08/champion-of-her-sex-nellie-bly-interviews-susan-b-anthony/">苏珊·安东尼，1896年</a></span> —— 接受内莉·布莱采访。安全自行车的出现为独立旅行开辟了新的可能，尤其是对那些处于严苛社交规则下的女性而言。</p>
+      </article>
+      <article class="step" data-id="laundry" tabindex="-1" style="--accent-ink: #154f65">
+        <h3 class="item-title">洗衣盆的退役</h3>
+        <blockquote class="quote">来吧，缪斯，歌唱那令人畏惧的洗衣日……你们这些屈从于婚姻枷锁的人，带着低沉的灵魂，对此再清楚不过了。</blockquote>
+        <p class="source"><span class="source-name"><a target="_blank" rel="noopener" href="https://archive.org/details/sim_monthly-magazine_1797-12_4_25">安娜·莱蒂西亚·巴博，1797年</a></span> —— 摘自其诗作《洗衣日》。家庭洗涤意味着整桶地搬运和加热水，然后用手擦洗、漂洗和拧干每一件衣物；这会占据每周整整一天的时刻。</p>
+      </article>
+      <article class="step" data-id="sewing" tabindex="-1" style="--accent-ink: #154f65">
+        <h3 class="item-title">发明之王</h3>
+        <blockquote class="quote">博爱未能成就之事，宗教、诗歌、雄辩和理智徒劳寻求之物，已由——缝纫机所创造。</blockquote>
+        <p class="source"><span class="source-name"><a target="_blank" rel="noopener" href="https://archive.org/details/godeys-1860-v-61/page/77/mode/2up">《戈迪妇女志》，1860年</a></span> —— 摘自当时领先的女性杂志《发明之王》。在缝纫机出现之前，大多数人只有两三套衣服，一件新衬衫意味着大约14小时的手工缝制。</p>
+      </article>
+      <article class="step" data-id="heating" tabindex="-1" style="--accent-ink: #154f65">
+        <h3 class="item-title">每个房间的温暖</h3>
+        <blockquote class="quote">太冷了，笔尖上的墨水都冻住了，难以书写。温度计降到了12度。</blockquote>
+        <p class="source"><span class="source-name"><a target="_blank" rel="noopener" href="https://founders.archives.gov/documents/Jefferson/01-29-02-0169">托马斯·杰斐逊，1796年</a></span> —— 在写给女婿的信中，墨水在书写时冻结。冬天的卧室温度通常接近室外，醒来发现脸盆里的水结冰并非罕见。</p>
+      </article>
+      <article class="step" data-id="flight" tabindex="-1" style="--accent-ink: #154f65">
+        <h3 class="item-title">飞行的夙愿</h3>
+        <blockquote class="quote">我有时认为，像鸟儿一样飞行的欲望是祖先传给我们的理想。他们在史前时代那些艰辛的跋涉中，羡慕地看着鸟儿全速飞过所有障碍，在无限的天空公路上自由翱翔。</blockquote>
+        <p class="source"><span class="source-name"><a target="_blank" rel="noopener" href="https://catalog.hathitrust.org/Record/001114607">威尔伯·莱特，1908年</a></span> —— 在巴黎法国航空俱乐部晚宴上的讲话。在飞行实现之前，跨越海洋需要一周或更久的时间，移民往往意味着再也见不到家人。</p>
+      </article>
+      <article class="step scene-step scene-step-empty" data-id="finale" tabindex="-1" style="--accent-ink: #5d5348">
+        <p class="scene-text">十一点，你关掉灯，把手机调成静音，躺下入睡。当头枕在枕头上时，你漫不经心地想：在床垫发明之前，人们究竟睡在什么上面？</p>
+      </article>
+      </div>
+    </div>
+  </section>
 
-        <div class="entry">
-            <h2>墙上的博物馆</h2>
-            <div class="quote">“一个没有围墙的博物馆已经向我们开放，它将无限延伸那些真实博物馆在围墙之内所提供的有限的艺术启示。”</div>
-            <div class="citation">
-                <a href="https://monoskop.org/images/0/0a/Malraux_Andre_1947_1974_Museum_Without_Walls.pdf">安德烈·马尔罗，1947年</a> —— 《想象的博物馆》，后被翻译为《没有围墙的博物馆》。在可靠的复制技术出现之前，大多数人只能通过参观教堂、收藏馆或博物馆来见到重要的艺术品。
-            </div>
-        </div>
+  <nav class="rail" aria-label="Jump between household objects">
+    <div class="rail-inner" id="rail"></div>
+  </nav>
 
-        <div class="entry">
-            <h2>留住的回忆</h2>
-            <div class="quote">“那个人躺在那里的身影被永远固定了下来！……我宁愿拥有这样一份我深爱之人的纪念，也不愿拥有世上最伟大的艺术品。”</div>
-            <div class="citation">
-                <a href="https://archive.org/details/lettersofelizabe0001brow">伊丽莎白·巴雷特·勃朗宁，1843年</a> —— 在给玛丽·罗素·米特福德的信中，她描述第一次见到银版照相时的感受。在过去，保存肖像需要绘画；许多家庭并没有已故亲人的准确图像。
-            </div>
-        </div>
+  <!-- The close: the tour's own camera performs the ending inside the story
+       column (zoom out, lights off); the words get a quiet static block. -->
+  <section class="ledger" aria-label="Closing">
+    <div class="outro-divider" aria-hidden="true"><span></span></div>
+    <div class="outro">
+      <p>房间里的每一件物品都曾遥不可及：有的尚未被发明，有的则对绝大多数人来说过于罕见或昂贵。今天，有幸置身其中的我们，大多只是漫不经心地从中走过。</p>
+      <p>在所有这些进步面前，人类依然未曾止步——这正是我们的可贵之处。我们继续向前探索，用新的疗法、新的工具和新的制度不断拓展边界，以我们现在甚至无法想象的方式造福后代。</p>
+      <p>然而，我们今日的生活，本身就是前人无数英勇探索的陈列馆。若能时常重拾对这些早已司空见惯之物的敬畏之心，不仅是对前人的致敬，也是对我们当下的丰盈与恩赐的铭记。</p>
+    </div>
+  </section>
 
-        <div class="entry">
-            <h2>视力衰退后的阅读</h2>
-            <div class="quote">“发现制作眼镜的技术还不到二十年……这是世界上最好、最必要的艺术之一。我亲眼见过那位发现者，并与他交谈过。”</div>
-            <div class="citation">
-                <a href="https://archive.org/details/bub_gb_peIL7hVQUmwC">乔达诺·达·皮萨修士，1306年</a> —— 佛罗伦萨新圣母大殿的一次讲道。与年龄相关的视力丧失曾非常普遍，在眼镜出现之前，这可能意味着阅读和其他精细工作的终结。
-            </div>
-        </div>
+  <section class="sources" aria-label="Sources">
+    <details>
+      <summary>文献与引用来源 (Sources)</summary>
+      <ul class="sources-list">
+        <li><span class="source-what">录音音乐</span> Edward Bellamy, <a href="https://www.gutenberg.org/ebooks/624"><em>Looking Backward: 2000&ndash;1887</em></a> (Boston: Ticknor &amp; Co., 1888), chapter 11.</li>
+        <li><span class="source-what">电灯</span> A contemporary account of the lighting of Wabash, Indiana, March 31, 1880, reprinted in the county histories of <a href="https://archive.org/details/historyofwabashc01wees">1884 and 1914</a>.</li>
+        <li><span class="source-what">艺术复制品</span> Andr&eacute; Malraux, <a href="https://monoskop.org/images/0/0a/Malraux_Andre_1947_1974_Museum_Without_Walls.pdf"><em>Le Mus&eacute;e imaginaire</em></a>, in <em>La Psychologie de l&rsquo;art</em> (Geneva: Skira, 1947); translated by Stuart Gilbert in <em>The Psychology of Art</em> (New York: Pantheon, 1949); the quotation follows the Stuart Gilbert and Francis Price translation, <em>Museum Without Walls</em> (1967).</li>
+        <li><span class="source-what">摄影术</span> Elizabeth Barrett Browning, <a href="https://archive.org/details/lettersofelizabe0001brow">letter to Mary Russell Mitford</a>, December 7, 1843.</li>
+        <li><span class="source-what">矫正视力</span> Giordano da Pisa, Lenten sermon at Santa Maria Novella, Florence, February 23, 1306; on the sermon, see Vincent Ilardi, <a href="https://archive.org/details/bub_gb_peIL7hVQUmwC"><em>Renaissance Vision from Spectacles to Telescopes</em></a> (2007).</li>
+        <li><span class="source-what">即时通讯</span> Charles F. Briggs and Augustus Maverick, <a href="https://archive.org/details/storyoftelegraph01brig"><em>The Story of the Telegraph</em></a> (New York: Rudd &amp; Carleton, 1858).</li>
+        <li><span class="source-what">印刷书籍</span> Jakob Wimpfeling, <em>Epitoma rerum Germanicarum</em> (1505), translated in Theodore Low De Vinne, <a href="https://www.gutenberg.org/files/51034/51034-h/51034-h.htm"><em>The Invention of Printing</em></a> (1876).</li>
+        <li><span class="source-what">洁净自来水</span> Philip Hone, diary entry, October 12, 1842, in <a href="https://archive.org/details/diaryofphiliphon02honeuoft"><em>The Diary of Philip Hone, 1828&ndash;1851</em></a> (1889), vol. 2.</li>
+        <li><span class="source-what">进口水果</span> Charles Lamb, &ldquo;A Dissertation Upon Roast Pig,&rdquo; <em>London Magazine</em>, September 1822; collected in <a href="https://www.gutenberg.org/ebooks/10343"><em>Essays of Elia</em></a> (1823).</li>
+        <li><span class="source-what">家用冷藏</span> <em>The Calcutta Courier</em>, on the arrival of New England ice in Calcutta; quoted in Jonathan Rees, <em>Refrigeration Nation</em> (2013).</li>
+        <li><span class="source-what">全球香料</span> Jean de Joinville, <em>The Life of Saint Louis</em> (completed c. 1309), translated by Frank Marzials in <a href="https://archive.org/details/memoirsofcrusade0000vill_j9w1"><em>Memoirs of the Crusades</em></a> (1908).</li>
+        <li><span class="source-what">疫苗接种</span> Thomas Jefferson, <a href="https://founders.archives.gov/documents/Jefferson/99-01-02-3718">letter to George C. Jenner, Edward Jenner&rsquo;s nephew</a>, Monticello, May 14, 1806.</li>
+        <li><span class="source-what">麻醉术</span> Inscription on the Morton monument, Mount Auburn Cemetery, erected 1871, attributed to Jacob Bigelow; printed in <a href="https://archive.org/details/historicalmemora00bige"><em>Historical Memoranda Relative to the Discovery of Etherization</em></a> (Boston, 1871).</li>
+        <li><span class="source-what">室内卫浴</span> Patty Doak, interviewed in <a href="https://www.iowapbs.org/iowapathways/artifact/1535/electricity-and-plumbing-change-rural-farm-life-early-20th-century"><em>The People in the Pictures: Stories from the Wettach Farm Photos</em></a> (Iowa PBS, 2003).</li>
+        <li><span class="source-what">个人出行</span> Nellie Bly, &ldquo;Champion of Her Sex: Miss Susan B. Anthony,&rdquo; <em>New York World</em>, February 2, 1896.</li>
+        <li><span class="source-what">自动洗衣</span> Anna Laetitia Barbauld, &ldquo;Washing-Day,&rdquo; <a href="https://archive.org/details/sim_monthly-magazine_1797-12_4_25"><em>The Monthly Magazine</em></a>, December 1797.</li>
+        <li><span class="source-what">机械缝纫</span> &ldquo;The Queen of Inventions &mdash; The Sewing Machine,&rdquo; Editors&rsquo; Table, <a href="https://archive.org/details/godeys-1860-v-61/page/77/mode/2up"><em>Godey&rsquo;s Lady&rsquo;s Book</em></a>, July 1860, p. 77.</li>
+        <li><span class="source-what">集中供暖</span> Thomas Jefferson, <a href="https://founders.archives.gov/documents/Jefferson/01-29-02-0169">letter to Thomas Mann Randolph</a>, November 28, 1796.</li>
+        <li><span class="source-what">人类飞行</span> Wilbur Wright, remarks at a banquet of the A&eacute;ro-Club de France, Paris, November 5, 1908, in <em>The Papers of Wilbur and Orville Wright</em>, vol. 2 (1953).</li>
+      </ul>
+    </details>
+  </section>
+</main>
 
-        <div class="entry">
-            <h2>远方的消息</h2>
-            <div class="quote">“在现代科学的所有奇妙成就中，电报是最伟大、对人类最有益的。这是一个永恒的奇迹，无论多么熟悉都无法使其变得平庸。”</div>
-            <div class="citation">
-                <a href="https://archive.org/details/storyoftelegraph01brig">布里格斯与马维里克，1858年</a> —— 《电报的故事》。在历史的大部分时间里，信息的传递速度仅取决于携带它的人。收到远方的回复可能需要几周甚至几个月。
-            </div>
-        </div>
+<footer class="site-footer">
+  <span>原作者 Jordan Dworkin · 中文译本</span>
+  <a class="mail-link" href="mailto:jordan.dworkin@coefficientgiving.org" aria-label="Email Jordan Dworkin">
+    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="2" y="5" width="20" height="14" rx="2"/>
+      <path d="m2 7 10 7 10-7"/>
+    </svg>
+  </a>
+</footer>
 
-        <div class="entry">
-            <h2>挣脱锁链的书籍</h2>
-            <div class="quote">“对世界而言，这是一件伟大的善事，几乎是神圣的恩赐。”</div>
-            <div class="citation">
-                <a href="https://www.gutenberg.org/files/51034/51034-h/51034-h.htm">雅各布·温普费林，1505年</a> —— 德国人文主义者论新兴的印刷术。手抄书极其珍贵，以至于图书馆会用铁链将它们锁在阅览桌上。
-            </div>
-        </div>
-    </section>
+<script>
+const ITEMS = [
+  {
+    id: "music",
+    object: "音箱",
+    then: "录音音乐",
+    year: "1888",
+    availableYear: "1890s",
+    availableSort: 1892,
+    who: "爱德华·贝拉米",
+    x: 16,
+    y: 60
+  },
+  {
+    id: "light",
+    object: "台灯",
+    then: "电灯",
+    year: "1880",
+    availableYear: "1882",
+    availableSort: 1882,
+    who: "印第安纳州瓦巴什目击者",
+    x: 10,
+    y: 58
+  },
+  {
+    id: "painting",
+    object: "画作",
+    then: "艺术复制品",
+    year: "1947",
+    availableYear: "1860s",
+    availableSort: 1865,
+    who: "安德烈·马尔罗",
+    x: 15,
+    y: 38,
+    focusY: 47,
+    zoom: 1.22
+  },
+  {
+    id: "photo",
+    object: "照片",
+    then: "摄影术",
+    year: "1843",
+    availableYear: "1839",
+    availableSort: 1839,
+    who: "伊丽莎白·巴雷特·勃朗宁",
+    x: 19,
+    y: 61
+  },
+  {
+    id: "glasses",
+    object: "眼镜",
+    then: "矫正视力",
+    year: "1306",
+    availableYear: "c. 1286",
+    availableSort: 1286,
+    who: "乔达诺·达·皮萨修士",
+    x: 24,
+    y: 62
+  },
+  {
+    id: "phone",
+    object: "手机",
+    then: "即时通讯",
+    year: "1858",
+    availableYear: "1878",
+    availableSort: 1878,
+    who: "布里格斯与马维里克",
+    x: 26,
+    y: 78
+  },
+  {
+    id: "fruit",
+    object: "凤梨",
+    then: "进口水果",
+    year: "1822",
+    availableYear: "1820s",
+    availableSort: 1820,
+    who: "查尔斯·兰姆",
+    x: 46,
+    y: 57
+  },
+  {
+    id: "books",
+    object: "书架",
+    then: "印刷书籍",
+    year: "1505",
+    availableYear: "c. 1455",
+    availableSort: 1455,
+    who: "雅各布·温普费林",
+    x: 35,
+    y: 47
+  },
+  {
+    id: "water",
+    object: "水龙头",
+    then: "洁净自来水",
+    year: "1842",
+    availableYear: "1829",
+    availableSort: 1829,
+    who: "菲利普·霍恩",
+    x: 41,
+    y: 56
+  },
+  {
+    id: "fridge",
+    object: "冰箱",
+    then: "家用冷藏",
+    year: "1837",
+    availableYear: "1913",
+    availableSort: 1913,
+    who: "《加尔各答信使报》",
+    x: 47,
+    y: 48
+  },
+  {
+    id: "spices",
+    object: "香料",
+    then: "全球香料",
+    year: "c. 1309",
+    availableYear: "by 1st c. CE",
+    availableSort: 1,
+    who: "让·德·茹安维尔",
+    x: 52,
+    y: 38
+  },
+  {
+    id: "plumbing",
+    object: "室内管道",
+    then: "室内卫浴",
+    year: "2003",
+    availableYear: "early 1900s",
+    availableSort: 1900,
+    who: "帕蒂·多克",
+    x: 65,
+    y: 58
+  },
+  {
+    id: "vaccine",
+    object: "药瓶",
+    then: "疫苗接种",
+    year: "1806",
+    availableYear: "1796",
+    availableSort: 1796,
+    who: "托马斯·杰斐逊",
+    x: 65,
+    y: 39
+  },
+  {
+    id: "anesthesia",
+    object: "药瓶",
+    then: "麻醉术",
+    year: "1871",
+    availableYear: "1846",
+    availableSort: 1846,
+    who: "W. T. G. 莫顿墓志铭",
+    x: 65,
+    y: 43
+  },
+  {
+    id: "bicycle",
+    object: "自行车",
+    then: "个人出行",
+    year: "1896",
+    availableYear: "late 1880s",
+    availableSort: 1888,
+    who: "苏珊·安东尼",
+    x: 73,
+    y: 36
+  },
+  {
+    id: "laundry",
+    object: "洗衣机",
+    then: "自动洗衣",
+    year: "1797",
+    availableYear: "1908",
+    availableSort: 1908,
+    who: "安娜·莱蒂西亚·巴博",
+    x: 74,
+    y: 63
+  },
+  {
+    id: "sewing",
+    object: "缝纫机",
+    then: "机械缝纫",
+    year: "1860",
+    availableYear: "1851",
+    availableSort: 1851,
+    who: "《戈迪妇女志》",
+    x: 88,
+    y: 66
+  },
+  {
+    id: "flight",
+    object: "飞机",
+    then: "人类飞行",
+    year: "1908",
+    availableYear: "1914",
+    availableSort: 1914,
+    who: "威尔伯·莱特",
+    x: 93,
+    y: 33
+  },
+  {
+    id: "heating",
+    object: "暖气",
+    then: "集中供暖",
+    year: "1796",
+    availableYear: "1880s",
+    availableSort: 1885,
+    who: "托马斯·杰斐逊",
+    x: 90,
+    y: 24
+  }
+];
 
-    <section id="kitchen">
-        <span class="room-title">厨房</span>
-        <p class="intro-text">九点。一个章节结束了，你伸个懒腰走向厨房。你并不确定想要什么，于是漫无目的地翻了翻水果碗，开合了几下冰箱门，最后决定泡杯茶。你靠在柜台旁，看着水烧开，思绪随之漫游。</p>
+// The walkthrough: one evening at home, scenes matching the illustration's
+// zones. Scene `items` lists set the step order; each scene's accent carries
+// through its rail ticks, kickers, and captions. The prose for every step —
+// interstitials, quotes, sources, context — lives in the static #steps markup
+// above (readable without JS); ITEMS and SCENES here hold only the data the
+// camera, captions, rail, and closing dots need.
+const SCENES = [
+  {
+    id: "scene-sitting",
+    label: "起居室",
+    accent: "#d79b2d",
+    accentInk: "#8a6110",
+    x: 18, y: 56, zoom: 1.25, zoomCompact: 1.25,
+    items: ["music", "light", "painting", "photo", "glasses", "phone", "books"]
+  },
+  {
+    id: "scene-kitchen",
+    label: "厨房",
+    accent: "#687d50",
+    accentInk: "#55673f",
+    x: 44, y: 50, zoom: 1.25, zoomCompact: 1.25,
+    items: ["water", "fruit", "fridge", "spices"]
+  },
+  {
+    id: "scene-utility",
+    label: "盥洗室与后屋",
+    accent: "#154f65",
+    accentInk: "#154f65",
+    x: 75, y: 48, zoom: 1.25, zoomCompact: 1.25,
+    items: ["vaccine", "anesthesia", "plumbing", "bicycle", "laundry", "sewing", "heating", "flight"]
+  },
+  {
+    id: "finale",
+    label: "",
+    accent: "#5d5348",
+    accentInk: "#5d5348",
+    x: 50, y: 50, zoom: 1, zoomCompact: 1,
+    items: []
+  }
+];
 
-        <div class="entry">
-            <h2>龙头里的净水</h2>
-            <div class="quote">“水！水！这是响彻城市每一个角落的普遍旋律，让大众充满了喜悦和欣奋。”</div>
-            <div class="citation">
-                <a href="https://archive.org/details/diaryofphiliphon02honeuoft">菲利普·霍恩，1842年</a> —— 记录克罗顿水到达纽约市的情景。曼哈顿的水井曾与厕所和墓地的土壤共用；十年前的霍乱流行夺走了3515名纽约人的生命。
-            </div>
-        </div>
+const itemsById = new Map(ITEMS.map((item) => [item.id, item]));
 
-        <div class="entry">
-            <h2>远方的珍果</h2>
-            <div class="quote">“如同情人的吻，她轻咬着——这是一种近乎痛苦的快感，源自其狂热而荒诞的美味。”</div>
-            <div class="citation">
-                <a href="https://www.gutenberg.org/ebooks/10343">查尔斯·兰姆，1822年</a> —— 论凤梨带来的狂喜。在18世纪的英国，凤梨昂贵到女主人有时会租一个回来摆放一晚，而不是真的吃掉它。
-            </div>
-        </div>
+// Flatten scenes + items into reading order; items inherit their scene's accent
+// so every color on the page traces back to the room it belongs to.
+const registry = new Map();
+const orderedItems = [];
+let lastStepId = null;
 
-        <div class="entry">
-            <h2>室内的严寒</h2>
-            <div class="quote">“第一批从美国海岸运往恒河岸边的冰块，是一件具有重大意义的事件……那些自费计划并成功完成这次冒险的人，应当与人类的其他恩人一起名垂青史。”</div>
-            <div class="citation">
-                <a href="https://books.google.com/books/about/Refrigeration_Nation.html?id=_V2-AAAAQBAJ">《加尔各答信使报》，1837年</a> —— 论新英格兰池塘冰块运抵热带印度的情景。如果没有冷藏，乳制品和肉类等易腐食品在一天内就会变质，大多数食品无法跨季节保存或食用。
-            </div>
-        </div>
+SCENES.forEach((scene) => {
+  registry.set(scene.id, { ...scene, kind: "scene" });
+  lastStepId = scene.id;
+  scene.items.forEach((itemId) => {
+    const item = itemsById.get(itemId);
+    if (!item) {
+      console.warn(`Scene "${scene.id}" references unknown item "${itemId}"`);
+      return;
+    }
+    const entry = { ...item, kind: "item", scene, color: scene.accent, index: orderedItems.length };
+    registry.set(item.id, entry);
+    orderedItems.push(entry);
+    lastStepId = item.id;
+  });
+});
 
-        <div class="entry">
-            <h2>罐中的伊甸园</h2>
-            <div class="quote">“据说这些东西来自人间天堂；因为风会吹落天堂里的树木，就像风吹落我们森林里的枯木一样。”</div>
-            <div class="citation">
-                <a href="https://archive.org/details/memoirsofcrusade0000vill_j9w1">让·德·joinville，约1309年</a> —— 论从尼罗河网获生姜、肉桂和大黄的商人们。在深中世纪的价格表中，一磅生姜的价格相当于一只羊；一磅藏红花的价格相当于一匹马。
-            </div>
-        </div>
-    </section>
+const state = { activeId: SCENES[0].id };
+const railButtons = new Map();
+const steps = new Map();
 
-    <section id="back-room">
-        <span class="room-title">卧室</span>
-        <p class="intro-text">十点，夜晚开始收尾。你洗了脸，就着一杯水服下一颗药片。刷牙时，你心里默念着明早去机场前需要完成的最后几项杂事。</p>
+const roomFrame = document.querySelector(".room-frame");
+const storySection = document.getElementById("story");
+const imagePlane = document.getElementById("imagePlane");
+const rail = document.getElementById("rail");
+const stepsRoot = document.getElementById("steps");
+const activeMini = document.getElementById("activeMini");
+const ROOM_RATIO = 1672 / 941;
+let manualNavigationUntil = 0;
 
-        <div class="entry">
-            <h2>化为历史的天花</h2>
-            <div class="quote">“你从人类痛苦的历程中抹去了最伟大的一种……未来的国家将只能通过历史得知令人厌恶的天花曾经存在，并由你根除。”</div>
-            <div class="citation">
-                <a href="https://founders.archives.gov/documents/Jefferson/99-01-02-3718">托马斯·杰斐逊，1806年</a> —— 在给爱德华·詹纳（牛痘疫苗发明者）侄子的信中。天花曾夺走约30%感染者的生命，在詹纳生活的世纪，它每年导致约40万欧洲人死亡。
-            </div>
-        </div>
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const compactViewport = window.matchMedia("(max-width: 1050px)");
 
-        <div class="entry">
-            <h2>痛苦的中断</h2>
-            <div class="quote">“在他之前，手术在所有时代都是痛苦的折磨；因他，手术中的痛苦得以避免和消除；自他以后，科学掌控了痛苦。”</div>
-            <div class="citation">
-                <a href="https://archive.org/details/historicalmemora00bige">W. T. G. 莫顿的墓志铭，1871年</a> —— 莫顿首次公开演示了乙醚麻醉。在麻醉术出现之前，手术是在患者清醒的情况下进行的，缓解疼痛的主要手段是速度、酒精和鸦片。
-            </div>
-        </div>
+// CSS scroll-behavior:auto only governs CSS-driven scrolling, not scrollIntoView()
+// with an explicit behavior — so honor the user's motion preference here too.
+function motionBehavior() {
+  return prefersReducedMotion.matches ? "auto" : "smooth";
+}
 
-        <div class="entry">
-            <h2>旱厕的终结</h2>
-            <div class="quote">“我感觉自己就像世界上最富有的人。不用出门就能上厕所的感觉太棒了。”</div>
-            <div class="citation">
-                <a href="https://www.iowapbs.org/iowapathways/artifact/1535/electricity-and-plumbing-change-rural-farm-life-early-20th-century">帕蒂·多克，2003年</a> —— 回忆20世纪初艾奥瓦州农村家庭搬进第一个室内浴室的情景。直到20世纪，大多数美国农村家庭仍没有室内浴室，每一加仑生活用水都要靠人力搬运。
-            </div>
-        </div>
+// While a rail navigation's smooth scroll is in flight, scroll-sync must
+// not steal the active step. Where scrollend exists it releases the lock exactly
+// when the scroll settles (the long deadline is a backstop for navigations that
+// trigger no scroll); elsewhere a fixed window approximates the scroll duration.
+function beginManualNavigation() {
+  manualNavigationUntil = Date.now() + ("onscrollend" in window ? 4000 : 1400);
+}
 
-        <div class="entry">
-            <h2>双轮上的自由</h2>
-            <div class="quote">“我认为它在解放女性方面比世上任何事物都做得更多。每当我看到女性骑车经过，我都会站起来欢呼。”</div>
-            <div class="citation">
-                <a href="https://ignoranceisblixt.com/2020/08/champion-of-her-sex-nellie-bly-interviews-susan-b-anthony/">苏珊·安东尼，1896年</a> —— 接受内莉·布莱采访。安全自行车的出现为独立旅行开辟了新的可能，尤其是对那些处于严苛社交规则下的女性而言。
-            </div>
-        </div>
+if ("onscrollend" in window) {
+  window.addEventListener("scrollend", () => {
+    manualNavigationUntil = 0;
+    queueScrollSync();
+  }, { passive: true });
+}
 
-        <div class="entry">
-            <h2>洗衣盆的退役</h2>
-            <div class="quote">“来吧，缪斯，歌唱那令人畏惧的洗衣日……你们这些屈从于婚姻枷锁的人，带着低沉的灵魂，对此再清楚不过了。”</div>
-            <div class="citation">
-                <a href="https://archive.org/details/sim_monthly-magazine_1797-12_4_25">安娜·莱蒂西亚·巴博，1797年</a> —— 摘自其诗作《洗衣日》。家庭洗涤意味着整桶地搬运和加热水，然后用手擦洗、漂洗和拧干每一件衣物；这会占据每周整整一天的时刻。
-            </div>
-        </div>
+// Rail navigation: select an item, scroll its story into view, and move focus
+// to it so keyboard/screen-reader users land on the content, not the tick.
+function goToStep(id) {
+  const step = steps.get(id);
+  if (!step) return;
+  beginManualNavigation();
+  setActive(id);
+  step.scrollIntoView({ behavior: motionBehavior(), block: "center" });
+  step.focus({ preventScroll: true });
+}
 
-        <div class="entry">
-            <h2>发明之王</h2>
-            <div class="quote">“博爱未能成就之事，宗教、诗歌、雄辩和理智徒劳寻求之物，已由——缝纫机所创造。”</div>
-            <div class="citation">
-                <a href="https://archive.org/details/godeys-1860-v-61/page/77/mode/2up">《戈迪妇女志》，1860年</a> —— 摘自当时领先的女性杂志《发明之王》。在缝纫机出现之前，大多数人只有两三套衣服，一件新衬衫意味着大约14小时的手工缝制。
-            </div>
-        </div>
+function clamp(value, min, max) {
+  return Math.min(max, Math.max(min, value));
+}
 
-        <div class="entry">
-            <h2>每个房间的温暖</h2>
-            <div class="quote">“太冷了，笔尖上的墨水都冻住了，难以书写。温度计降到了12度。”</div>
-            <div class="citation">
-                <a href="https://founders.archives.gov/documents/Jefferson/01-29-02-0169">托马斯·杰斐逊，1796年</a> —— 在写给女婿的信中，墨水在书写时冻结。冬天的卧室温度通常接近室外，醒来发现脸盆里的水结冰并非罕见。
-            </div>
-        </div>
+function updateRoomFocus(item = registry.get(state.activeId)) {
+  if (!roomFrame || !imagePlane || !item) return;
 
-        <div class="entry">
-            <h2>飞行的夙愿</h2>
-            <div class="quote">“我有时认为，像鸟儿一样飞行的欲望是祖先传给我们的理想。他们在史前时代那些艰辛的跋涉中，羡慕地看着鸟儿全速飞过所有障碍，在无限的天空公路上自由翱翔。”</div>
-            <div class="citation">
-                <a href="https://catalog.hathitrust.org/Record/001114607">威尔伯·莱特，1908年</a> —— 在巴黎法国航空俱乐部晚宴上的讲话。在飞行实现之前，跨越海洋需要一周或更久的时间，移民往往意味着再也见不到家人。
-            </div>
-        </div>
-    </section>
+  const frame = roomFrame.getBoundingClientRect();
+  if (!frame.width || !frame.height) return;
 
-    <footer>
-        <p>十一点，你关掉灯，手机静音，躺下入睡。当头碰到枕头时，你悠然地想，在有床垫之前，人们睡在什么上面？</p>
-        <p style="margin-top: 40px;">这间房里的所有物品都曾遥不可及；有些尚未发明，有些对绝大多数人来说太过稀有或昂贵。今天，我们大多数幸运地拥有它们的人，往往视而不见地走过。</p>
-        <p>在所有这些进步中保持躁动不安是人类的优点。我们继续前行，推动着新疗法、新工具和新制度的边界，这些将以我们无法想象的方式造福后代。</p>
-        <p>但我们今天的生活，是过去几代人为实现同样目标而付出的英勇努力的展览馆。捕捉这些早已变得平庸的奇迹背后那古老的敬畏感，既是在造福我们自己，也是在向他们致敬。</p>
-        <br>
-        <p>原文: <a href="https://ordinaryabundance.com/">Ordinary Abundance</a> | 中文翻译 & 移植: claw</p>
-    </footer>
-</div>
+  let baseWidth = frame.height * ROOM_RATIO;
+  let baseHeight = frame.height;
+
+  if (baseWidth < frame.width) {
+    baseWidth = frame.width;
+    baseHeight = baseWidth / ROOM_RATIO;
+  }
+
+  const compact = compactViewport.matches;
+  // Stronger zoom on the smaller mobile/tablet viewport so the active object reads
+  // clearly; scene interstitials rest at a wider shot in both layouts. The default
+  // sits close enough that each scene shift reveals a room the last one obscured.
+  const scale = compact ? (item.zoomCompact || 1.5) : (item.zoom || 1.3);
+  // focusX/focusY aim the camera separately from the item's marked position
+  // (x/y, where the spotlight lands) — for objects near the image's edges
+  // (e.g. the high-hung painting), aiming slightly off keeps the camera's
+  // travel between neighbouring beats calmer.
+  let aimX = item.focusX ?? item.x;
+  let aimY = item.focusY ?? item.y;
+  // Damp the camera's beat-to-beat tracking toward the scene's resting point —
+  // lightly in x (the walk across the room is the point), more firmly in y —
+  // so adjacent beats read as glances around the room, not lurches.
+  if (item.kind === "item" && item.scene) {
+    aimX = item.scene.x + (aimX - item.scene.x) * 0.9;
+    aimY = item.scene.y + (aimY - item.scene.y) * 0.6;
+  }
+  let tx = (frame.width / 2) - ((aimX / 100) * baseWidth * scale);
+  let ty = (frame.height / 2) - ((aimY / 100) * baseHeight * scale);
+  const minTx = frame.width - (baseWidth * scale);
+  const minTy = frame.height - (baseHeight * scale);
+  tx = minTx > 0 ? minTx / 2 : clamp(tx, minTx, 0);
+  ty = minTy > 0 ? minTy / 2 : clamp(ty, minTy, 0);
+
+  imagePlane.style.width = `${baseWidth}px`;
+  imagePlane.style.height = `${baseHeight}px`;
+  imagePlane.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${scale})`;
+}
+
+function makeRail(item, isSceneStart) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "rail-button" + (isSceneStart ? " scene-start" : "");
+  button.dataset.id = item.id;
+  button.style.setProperty("--accent", item.color);
+  button.title = `${item.object} · ${item.year}`;
+  button.setAttribute("aria-label", `${item.object}, ${item.year} (${item.scene.label})`);
+  button.addEventListener("click", () => goToStep(item.id));
+  rail.appendChild(button);
+  railButtons.set(item.id, button);
+}
+
+// In-image spotlight: eased toward the active item, in image coordinates, so it
+// rides the camera transform for free. Reduced-motion users get a direct jump.
+const spot = { x: 50, y: 50, initialized: false };
+const spotTarget = { x: 50, y: 50 };
+let spotRaf = 0;
+
+function renderSpot() {
+  imagePlane.style.setProperty("--fx", `${spot.x.toFixed(2)}%`);
+  imagePlane.style.setProperty("--fy", `${spot.y.toFixed(2)}%`);
+}
+
+function stepSpot() {
+  spotRaf = 0;
+  const dx = spotTarget.x - spot.x;
+  const dy = spotTarget.y - spot.y;
+  if (Math.abs(dx) < .05 && Math.abs(dy) < .05) {
+    spot.x = spotTarget.x;
+    spot.y = spotTarget.y;
+  } else {
+    spot.x += dx * .14;
+    spot.y += dy * .14;
+    spotRaf = requestAnimationFrame(stepSpot);
+  }
+  renderSpot();
+}
+
+function setSpotlight(item) {
+  spotTarget.x = item.x;
+  spotTarget.y = item.y;
+  if (!spot.initialized || prefersReducedMotion.matches) {
+    spot.x = spotTarget.x;
+    spot.y = spotTarget.y;
+    spot.initialized = true;
+    renderSpot();
+    return;
+  }
+  if (!spotRaf) spotRaf = requestAnimationFrame(stepSpot);
+}
+
+function setActive(id, options = {}) {
+  const entry = registry.get(id);
+  if (!entry) return;
+  state.activeId = id;
+
+  const isScene = entry.kind === "scene";
+  // The caption under the image names what you're looking at (the object for
+  // item beats, the room for scene rests), tinted to the scene's ink.
+  activeMini.textContent = isScene ? entry.label : entry.then;
+  activeMini.style.color = (isScene ? entry : entry.scene).accentInk;
+  updateRoomFocus(entry);
+
+  // Item beats spotlight the object in the image; scene rests show the whole
+  // room evenly lit.
+  roomFrame.classList.toggle("is-focused", !isScene);
+  if (!isScene) setSpotlight(entry);
+
+  railButtons.forEach((button, key) => {
+    const active = key === id;
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-current", active ? "true" : "false");
+  });
+
+  // Fill the progress track to the active position, tinted to the scene's accent.
+  // A scene rest sits at the boundary before its first item.
+  const progress = isScene
+    ? (entry.items.length ? (registry.get(entry.items[0]).index / orderedItems.length) * 100 : 100)
+    : ((entry.index + 0.5) / orderedItems.length) * 100;
+  rail.style.setProperty("--progress", `${progress}%`);
+  rail.style.setProperty("--progress-color", isScene ? entry.accent : entry.color);
+
+  steps.forEach((step, key) => {
+    step.classList.toggle("is-active", key === id);
+  });
+}
+
+// The steps themselves are static markup in #steps (readable without JS, by
+// crawlers, and in reader modes); hydrate the step map from the DOM and build
+// only the chrome — rail ticks — here.
+stepsRoot.querySelectorAll(".step").forEach((step) => {
+  steps.set(step.dataset.id, step);
+});
+
+const finaleStepEl = steps.get("finale");
+const finaleAnchor = finaleStepEl ? (finaleStepEl.querySelector(".scene-text") || finaleStepEl) : null;
+
+SCENES.forEach((scene, sceneIndex) => {
+  scene.items.forEach((itemId, itemIndex) => {
+    const entry = registry.get(itemId);
+    if (!entry || entry.kind !== "item") return;
+    makeRail(entry, sceneIndex > 0 && itemIndex === 0);
+  });
+});
+
+let scrollFrame = 0;
+
+function syncActiveFromScroll() {
+  scrollFrame = 0;
+  // The scroll cue has served its purpose after the first meaningful scroll.
+  document.body.classList.toggle("has-scrolled", window.scrollY > 60);
+  if (storySection) {
+    const storyRect = storySection.getBoundingClientRect();
+    const inStory = storyRect.top <= 18 && storyRect.bottom > 60;
+    // Progress bar and floating title both bow out at the final beat — the
+    // lights-out rest — before the room releases and the closing block begins.
+    document.body.classList.toggle("is-story-header", inStory && state.activeId !== lastStepId);
+    document.body.classList.toggle("is-title-visible", inStory && state.activeId !== lastStepId);
+  }
+
+  // The lights going out, scrubbed by scroll. The finale beat activates with
+  // its text at the reading line (~58% down the viewport); the dim starts only
+  // once that text has climbed to 42% — the beat of lit, whole room — and
+  // completes by 12%. Scrolling back up re-lights along the same track.
+  if (finaleAnchor) {
+    const finaleTop = finaleAnchor.getBoundingClientRect().top;
+    const dark = clamp((window.innerHeight * .42 - finaleTop) / (window.innerHeight * .3), 0, 1);
+    roomFrame.style.setProperty("--dark", (dark * .88).toFixed(3));
+  }
+
+  if (Date.now() < manualNavigationUntil) return;
+
+  // Lower the trigger line on mobile (where the room is pinned at the top) so the
+  // room's focus advances to the next item a little earlier in the scroll.
+  const compact = compactViewport.matches;
+  const readingLine = window.innerHeight * (compact ? 0.68 : 0.58);
+  let candidateId = SCENES[0].id;
+  let candidateTop = -Infinity;
+
+  steps.forEach((step, id) => {
+    const anchor = step.querySelector(".quote, .scene-text") || step;
+    const top = anchor.getBoundingClientRect().top;
+    if (top <= readingLine && top > candidateTop) {
+      candidateId = id;
+      candidateTop = top;
+    }
+  });
+
+  if (candidateId !== state.activeId) {
+    setActive(candidateId, { passive: true });
+  }
+}
+
+function queueScrollSync() {
+  if (scrollFrame) return;
+  scrollFrame = requestAnimationFrame(syncActiveFromScroll);
+}
+
+window.addEventListener("scroll", queueScrollSync, { passive: true });
+window.addEventListener("resize", () => {
+  updateRoomFocus();
+  queueScrollSync();
+}, { passive: true });
+
+setActive(state.activeId, { passive: true });
+queueScrollSync();
+
+</script>
 
 </body>
-</html><!-- last build: Fri Aug 14 01:46:11 AM UTC 2026 -->
+</html>
